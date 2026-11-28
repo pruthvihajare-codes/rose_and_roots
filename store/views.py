@@ -1186,20 +1186,24 @@ def cart_view(request):
         cart_items = get_cart_items_details(cart)
         subtotal = sum(item['price'] for item in cart_items)
         
-        # Free shipping calculation (same as checkout) - KEPT for future use
+        # ===== SHIPPING CALCULATION =====
+        SHIPPING_FEE = Decimal('50.00')  # ← Changed from 150 to 50
+
         free_shipping_threshold = 2000
-        
+
         if subtotal >= free_shipping_threshold:
             shipping = Decimal('0.00')
             free_shipping_qualified = True
             remaining_for_free_shipping = 0
         else:
-            shipping = Decimal('150.00')
+            shipping = SHIPPING_FEE  # Flat ₹50 for the entire order
             free_shipping_qualified = False
             remaining_for_free_shipping = free_shipping_threshold - subtotal
-        
+
         # No tax
         tax = Decimal('0.00')
+
+        # Total = subtotal + shipping (shipping added ONCE, not per item)
         total = subtotal + shipping
         
         # Store checkout redirect in session if user clicks checkout while not logged in

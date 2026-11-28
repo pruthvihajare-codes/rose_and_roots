@@ -123,16 +123,15 @@
                                 <span>₹{{ subtotal|floatformat:0 }}</span>
                             </div>
                             
-                            {% comment %} 
-                            ===== SHIPPING CALCULATION - COMMENTED FOR FUTURE USE =====
                             <div class="summary-row">
                                 <span>Shipping</span>
                                 {% if free_shipping_qualified %}
                                     <span class="free-shipping">Free</span>
                                 {% else %}
-                                    <span>₹150</span>
+                                    <span>₹{{ shipping|floatformat:0 }}</span>
                                 {% endif %}
                             </div>
+
                             {% if not free_shipping_qualified %}
                                 <div class="shipping-note">
                                     <i class="bi bi-truck"></i> Add ₹{{ remaining_for_free_shipping|floatformat:0 }} more for FREE shipping
@@ -142,8 +141,6 @@
                                     <i class="bi bi-check-circle-fill"></i> You've qualified for FREE shipping!
                                 </div>
                             {% endif %}
-                            ===== END COMMENTED SECTION =====
-                            {% endcomment %}
 
                             <div class="summary-row total">
                                 <span>Total</span>
@@ -171,7 +168,7 @@
                         <!-- WhatsApp Inquiry Button - ACTIVE -->
                         <!-- WhatsApp Inquiry Section - Enhanced -->
                         <div class="whatsapp-inquiry-section">
-                            <span class="whatsapp-badge">NEW</span>
+                            <!-- <span class="whatsapp-badge">NEW</span> -->
                             <a href="https://wa.me/{{ admin_whatsapp|default:'918805433102' }}?text={{ 'I want to place an order for the following items:%0A%0A'|urlencode }}{% for item in cart_items %}• {{ item.name|urlencode }} - ₹{{ item.price|floatformat:0|urlencode }}%0A{% endfor %}%0A{{ 'Total: ₹'|urlencode }}{{ subtotal|floatformat:0|urlencode }}%0A%0A{{ 'Please share payment and delivery details.'|urlencode }}" 
                             target="_blank" 
                             class="btn-whatsapp-checkout">

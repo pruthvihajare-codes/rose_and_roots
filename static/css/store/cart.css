@@ -39,9 +39,9 @@
 }
 
 /* Cart Header */
-.cart-header {
+/* .cart-header {
     padding: 20px 0 30px;
-}
+} */
 
 .cart-title {
     font-family: var(--heading-font);
@@ -266,6 +266,7 @@
     border: 1px solid rgba(140, 13, 79, 0.1);
     position: sticky;
     top: 20px;
+    margin-bottom:5%;
 }
 
 .summary-title {

@@ -17,6 +17,28 @@
         0%, 100% { transform: scale(1); }
         50% { transform: scale(1.3); }
     }
+
+    /* ===== REMOVE UNDERLINE FROM ADD TO CART BUTTON ===== */
+    .btn-add-to-cart,
+    .btn-add-to-cart:hover,
+    .btn-add-to-cart:focus,
+    .btn-add-to-cart:active,
+    .add-to-cart-link,
+    .add-to-cart-link:hover,
+    .add-to-cart-link:focus,
+    .add-to-cart-link:active {
+        text-decoration: none !important;
+        border-bottom: none !important;
+        box-shadow: none;
+    }
+
+    /* Also cover any <a> inside the product card acting as button */
+    .product-card a.btn,
+    .product-card a.btn-add-to-cart,
+    .product-card a.add-to-cart-link {
+        text-decoration: none !important;
+    }
+
 </style>
 {% endblock %}
 

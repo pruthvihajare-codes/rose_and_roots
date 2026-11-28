@@ -254,11 +254,11 @@
                                 <i class="bi bi-envelope me-1"></i> Contact
                             </a>
                         </li>
-                        <li class="nav-menu-item">
+                        <!-- <li class="nav-menu-item">
                             <a href="{% url 'cart_view' %}" class="nav-menu-link {% if request.path == '/cart_view' %}active{% endif %}">
                                 <i class="bi bi-cart3 me-1"></i> Cart
                             </a>
-                        </li>
+                        </li> -->
 
                     <!-- Admin Menu (role_id = 1) -->
                     {% elif user.is_authenticated and user.role_id == 1 %}
@@ -798,11 +798,7 @@
                         <i class="bi bi-envelope me-2"></i> Contact
                     </a>
                 </li>
-                <li class="mobile-nav-menu-item">
-                    <a href="{% url 'cart_view' %}" class="mobile-nav-menu-link {% if request.path == '/cart_view' %}active{% endif %}">
-                        <i class="bi bi-cart3 me-2"></i> Cart
-                    </a>
-                </li>
+                
 
             <!-- Admin Menu (role_id = 1) -->
             {% elif user.is_authenticated and user.role_id == 1 %}

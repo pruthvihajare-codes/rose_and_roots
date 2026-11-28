@@ -509,6 +509,8 @@ def home(request):
                 is_active=1
             ).count()
             category_list.append(category)
+
+        category_list = [c for c in category_list if c.bouquet_count > 0]
         
         # Get occasions
         occasions = Occasion.objects.filter(is_active=1).order_by('name')

@@ -45,7 +45,7 @@
                         <div class="sticky-actions">
                             <!-- KEEP THIS - Add to Cart in sticky header -->
                             <a href="{% url 'add_to_cart' %}?bouquet_id={{ encrypted_id }}" 
-                                class="sticky-add-to-cart add-to-cart-link"
+                                class="sticky-add-to-cart add-to-cart-link" style="text-decoration: none !important;"
                                 data-bouquet-id="{{ encrypted_id }}"
                                 data-bouquet-name="{{ bouquet.name|escapejs }}">
                                     <i class="bi bi-cart-plus"></i> Add to Cart
@@ -205,7 +205,7 @@
                                     </a>
                                     {% if bouquet.buy_now == 0 %}
                                         <!-- WhatsApp Inquiry Button -->
-                                        <a href="https://wa.me/{{ admin_whatsapp|default:'918805433102' }}?text={{ 'I want to inquire about '|urlencode }}{{ bouquet.name|urlencode }}%20(ID:%20{{ bouquet.id|urlencode }})%0A%0A{{ 'Please share more details about this product including:'|urlencode }}%0A- {{ 'Availability'|urlencode }}%0A- {{ 'Delivery options'|urlencode }}%0A- {{ 'Customization possibilities'|urlencode }}" 
+                                        <a href="https://wa.me/{{ admin_whatsapp|default:'918805433102' }}?text={{ 'I want to inquire about '|urlencode }}{{ bouquet.name|urlencode }}%0A%0A{{ 'Please share more details about this product including:'|urlencode }}%0A- {{ 'Availability'|urlencode }}%0A- {{ 'Delivery options'|urlencode }}%0A- {{ 'Customization possibilities'|urlencode }}" 
                                             target="_blank" 
                                             class="btn-whatsapp-inquiry">
                                                 <i class="bi bi-whatsapp"></i> Wanna Buy? Talk to Us

@@ -9,6 +9,272 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <style>
+        /* ===== HERO PRODUCT CAROUSEL ===== */
+        .hero-carousel-wrapper {
+            position: relative;
+            background: white;
+            border-radius: 30px;
+            padding: 25px 20px 20px;
+            box-shadow: 0 25px 60px rgba(140, 13, 79, 0.12);
+            border: 1px solid rgba(140, 13, 79, 0.08);
+            overflow: hidden;
+        }
+
+        .hero-carousel-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8c0d4f, #e83e8c, #ffd700, #e83e8c, #8c0d4f);
+            background-size: 200% auto;
+            animation: shimmerBar 4s linear infinite;
+        }
+
+        @keyframes shimmerBar {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero-carousel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding: 0 5px;
+        }
+
+        .hero-carousel-title {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            color: var(--heading-color);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-carousel-title i {
+            color: var(--accent-color);
+        }
+
+        .hero-carousel-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .hero-carousel-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(140, 13, 79, 0.15);
+            background: white;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .hero-carousel-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: scale(1.08);
+            box-shadow: 0 6px 18px rgba(140, 13, 79, 0.25);
+        }
+
+        .hero-carousel-btn.swiper-button-disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .hero-carousel-btn.swiper-button-disabled:hover {
+            background: white;
+            color: var(--accent-color);
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Product Slider */
+        .hero-product-swiper {
+            padding: 5px 2px 35px !important;
+            overflow: hidden !important;
+        }
+
+        .hero-product-swiper .swiper-slide {
+            height: auto;
+            display: flex;
+        }
+
+        .hero-product-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(145deg, #fdf8fa 0%, #fff5f8 100%);
+            border-radius: 20px;
+            padding: 22px 14px 18px;
+            width: 100%;
+            min-height: 200px;
+            text-decoration: none;
+            border: 1px solid rgba(140, 13, 79, 0.08);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(140, 13, 79, 0.04) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(140, 13, 79, 0.2);
+            box-shadow: 0 18px 40px rgba(140, 13, 79, 0.15);
+        }
+
+        .hero-product-card:hover::before {
+            opacity: 1;
+        }
+
+        .hero-product-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8c0d4f 0%, #a3125c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.9rem;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(140, 13, 79, 0.25);
+            transition: all 0.35s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-product-card:hover .hero-product-icon {
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 12px 28px rgba(140, 13, 79, 0.35);
+        }
+
+        .hero-product-name {
+            font-family: var(--heading-font);
+            font-weight: 700;
+            color: var(--heading-color);
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            line-height: 1.25;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-product-desc {
+            color: #8a7a82;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-product-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent-color);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: auto;
+            transition: gap 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-product-card:hover .hero-product-link {
+            gap: 9px;
+        }
+
+        /* Hero Swiper Pagination */
+        .hero-swiper-pagination {
+            bottom: 0px !important;
+        }
+
+        .hero-swiper-pagination .swiper-pagination-bullet {
+            background: #8c0d4f;
+            opacity: 0.25;
+            width: 7px;
+            height: 7px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-swiper-pagination .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: linear-gradient(135deg, #8c0d4f, #e83e8c);
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991px) {
+            .hero-carousel-wrapper {
+                margin-top: 40px;
+                padding: 22px 18px 18px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-carousel-wrapper {
+                margin-top: 30px;
+                padding: 18px 14px 16px;
+                border-radius: 24px;
+            }
+
+            .hero-carousel-title {
+                font-size: 1rem;
+            }
+
+            .hero-carousel-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 0.9rem;
+            }
+
+            .hero-product-icon {
+                width: 58px;
+                height: 58px;
+                font-size: 1.6rem;
+            }
+
+            .hero-product-name {
+                font-size: 0.88rem;
+            }
+
+            .hero-product-desc {
+                font-size: 0.72rem;
+            }
+
+            .hero-product-card {
+                min-height: 185px;
+                padding: 18px 12px 16px;
+            }
+        }
+    </style>
+
+    <style>
         /* ===== ALTERNATING SECTION BACKGROUNDS ===== */
         .occasion-section {
             background: linear-gradient(135deg, #fdf8fa 0%, #fff5f8 100%);
@@ -1794,7 +2060,7 @@
         <div class="sparkle sparkle-8"></div>
         
         <!-- ===== HERO SECTION ===== -->
-        <section class="hero-section">
+        <!-- <section class="hero-section">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-6">
@@ -1843,6 +2109,137 @@
                                     <i class="bi bi-flower2" style="font-size: 5rem;"></i>
                                     <p style="margin-top: 10px; font-family: 'Quicksand', sans-serif; font-weight: 600;">LittleCraftOne</p>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+        
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="hero-content fade-in-left">
+                            <span class="hero-badge">
+                                <i class="bi bi-flower2"></i> Crafting Your Curiosity
+                            </span>
+                            <h1 class="hero-title">
+                                Handcrafted <span>Treasures</span><br>
+                                for Every Special Moment
+                            </h1>
+                            <p class="hero-description">
+                                From fresh bouquets to personalized resin art, we create beautiful 
+                                handcrafted pieces that tell your unique story with love and care.
+                            </p>
+                            <div class="hero-buttons">
+                                <a href="{% url 'shop' %}" class="btn-primary-custom">
+                                    <i class="bi bi-bag"></i> Shop Now
+                                </a>
+                                <a href="https://wa.me/{{ admin_whatsapp|default:'918805433102' }}" target="_blank" class="btn-outline-custom">
+                                    <i class="bi bi-whatsapp"></i> Custom Order
+                                </a>
+                            </div>
+                            <div class="hero-stats">
+                                <div class="stat-item-hero">
+                                    <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
+                                    <div class="stat-label">Products</div>
+                                </div>
+                                <div class="stat-item-hero">
+                                    <div class="stat-number"><span class="counter" data-target="1000">0</span>+</div>
+                                    <div class="stat-label">Happy Customers</div>
+                                </div>
+                                <div class="stat-item-hero">
+                                    <div class="stat-number"><span class="counter" data-target="4.9">0</span></div>
+                                    <div class="stat-label">Rating</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- ===== HERO PRODUCT CAROUSEL (Dynamic from Categories) ===== -->
+                        <div class="hero-carousel-wrapper fade-in-right">
+                            <div class="hero-carousel-header">
+                                <span class="hero-carousel-title">
+                                    <i class="bi bi-stars"></i> Our Creations
+                                </span>
+                                <div class="hero-carousel-nav">
+                                    <button class="hero-carousel-btn" id="heroCarouselPrev" aria-label="Previous">
+                                        <i class="bi bi-chevron-left"></i>
+                                    </button>
+                                    <button class="hero-carousel-btn" id="heroCarouselNext" aria-label="Next">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="swiper hero-product-swiper">
+                                <div class="swiper-wrapper">
+                                    {% for category in categories %}
+                                    <div class="swiper-slide">
+                                        <a href="{% url 'shop' %}?category={{ category.encrypted_id }}" class="hero-product-card">
+                                            <div class="hero-product-icon">
+                                                {% if 'Resin' in category.parameter_value %}
+                                                    <i class="bi bi-image-fill"></i>
+                                                {% elif 'Badge' in category.parameter_value %}
+                                                    <i class="bi bi-award-fill"></i>
+                                                {% elif 'Keychain' in category.parameter_value or 'Key Chain' in category.parameter_value %}
+                                                    <i class="bi bi-key-fill"></i>
+                                                {% elif 'Photo' in category.parameter_value or 'Frame' in category.parameter_value %}
+                                                    <i class="bi bi-card-image"></i>
+                                                {% elif 'Wooden' in category.parameter_value or 'String' in category.parameter_value %}
+                                                    <i class="bi bi-tree-fill"></i>
+                                                {% elif 'Bouquet' in category.parameter_value or 'Flower' in category.parameter_value %}
+                                                    <i class="bi bi-flower1"></i>
+                                                {% elif 'Greeting' in category.parameter_value or 'Card' in category.parameter_value %}
+                                                    <i class="bi bi-envelope-heart-fill"></i>
+                                                {% elif 'Gift' in category.parameter_value %}
+                                                    <i class="bi bi-gift-fill"></i>
+                                                {% elif 'Jewel' in category.parameter_value or 'Accessor' in category.parameter_value %}
+                                                    <i class="bi bi-gem"></i>
+                                                {% elif 'Art' in category.parameter_value or 'Paint' in category.parameter_value %}
+                                                    <i class="bi bi-palette-fill"></i>
+                                                {% elif 'Candle' in category.parameter_value %}
+                                                    <i class="bi bi-fire"></i>
+                                                {% elif 'Mug' in category.parameter_value or 'Cup' in category.parameter_value %}
+                                                    <i class="bi bi-cup-hot-fill"></i>
+                                                {% else %}
+                                                    <i class="bi bi-gift-fill"></i>
+                                                {% endif %}
+                                            </div>
+                                            <h4 class="hero-product-name">{{ category.parameter_value }}</h4>
+                                            <p class="hero-product-desc">
+                                                {% if category.bouquet_count > 0 %}
+                                                    {{ category.bouquet_count }} Product{{ category.bouquet_count|pluralize }}
+                                                {% else %}
+                                                    Coming Soon
+                                                {% endif %}
+                                            </p>
+                                            <span class="hero-product-link">
+                                                Explore <i class="bi bi-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    {% empty %}
+                                    <!-- Fallback if no categories exist -->
+                                    <div class="swiper-slide">
+                                        <a href="{% url 'shop' %}" class="hero-product-card">
+                                            <div class="hero-product-icon">
+                                                <i class="bi bi-gift-fill"></i>
+                                            </div>
+                                            <h4 class="hero-product-name">Browse All</h4>
+                                            <p class="hero-product-desc">Explore our collection</p>
+                                            <span class="hero-product-link">
+                                                Shop Now <i class="bi bi-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- Pagination Dots -->
+                                <div class="swiper-pagination hero-swiper-pagination"></div>
                             </div>
                         </div>
                     </div>
@@ -2894,6 +3291,7 @@
             initializeCategorySwiper();
             initializeFeaturedProductsSwiper();
             initializeTestimonialsSwiper();
+            initializeHeroCarousel();
             
             setTimeout(() => {
                 handleScrollAnimations();
@@ -2912,6 +3310,65 @@
                     updateCartBadge(data.count);
                 }
             });
+
+            // ===== INITIALIZE HERO PRODUCT CAROUSEL =====
+            function initializeHeroCarousel() {
+                const heroSwiperEl = document.querySelector('.hero-product-swiper');
+                if (!heroSwiperEl) return;
+
+                // Count real slides (exclude Swiper's cloned ones)
+                const slideCount = heroSwiperEl.querySelectorAll('.swiper-wrapper > .swiper-slide').length;
+
+                // Determine safe slidesPerView — never let loop duplicate below visible count
+                const getSlidesPerView = () => {
+                    const w = window.innerWidth;
+                    if (w < 480) return 2;
+                    if (w < 640) return 2;
+                    if (w < 768) return 2.3;
+                    if (w < 992) return 2.5;
+                    if (w < 1200) return 2;
+                    if (w < 1400) return 2.5;
+                    return 3;
+                };
+
+                const spv = getSlidesPerView();
+                // Only enable loop if we have MORE slides than visible + 1 (Swiper recommendation)
+                const canLoop = slideCount > Math.ceil(spv) + 1;
+
+                const heroSwiper = new Swiper('.hero-product-swiper', {
+                    slidesPerView: spv,
+                    spaceBetween: 12,
+                    centeredSlides: false,
+                    grabCursor: true,
+                    loop: canLoop,
+                    speed: 600,
+                    watchOverflow: true,
+                    autoplay: canLoop ? {
+                        delay: 3500,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                    } : false,
+                    pagination: {
+                        el: '.hero-swiper-pagination',
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: '#heroCarouselNext',
+                        prevEl: '#heroCarouselPrev',
+                    },
+                    breakpoints: {
+                        320:  { slidesPerView: 2,   spaceBetween: 10 },
+                        480:  { slidesPerView: 2,   spaceBetween: 12 },
+                        640:  { slidesPerView: 2.3, spaceBetween: 14 },
+                        768:  { slidesPerView: 2.5, spaceBetween: 15 },
+                        992:  { slidesPerView: 2,   spaceBetween: 14 },
+                        1200: { slidesPerView: 2.5, spaceBetween: 16 },
+                        1400: { slidesPerView: 3,   spaceBetween: 18 },
+                    },
+                });
+
+                window.heroCarouselInstance = heroSwiper;
+            }
         });
         
         // Re-initialize sliders on window resize
@@ -2919,7 +3376,6 @@
         window.addEventListener('resize', function() {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(function() {
-                // Destroy existing swipers if they exist
                 if (window.categorySwiperInstance) {
                     window.categorySwiperInstance.destroy(true, true);
                     window.categorySwiperInstance = null;
@@ -2928,9 +3384,13 @@
                     window.featuredSwiperInstance.destroy(true, true);
                     window.featuredSwiperInstance = null;
                 }
-                // Re-initialize for current screen size
+                if (window.heroCarouselInstance) {
+                    window.heroCarouselInstance.destroy(true, true);
+                    window.heroCarouselInstance = null;
+                }
                 initializeCategorySwiper();
                 initializeFeaturedProductsSwiper();
+                initializeHeroCarousel();   // ← ADD THIS LINE
             }, 250);
         });
     </script>
