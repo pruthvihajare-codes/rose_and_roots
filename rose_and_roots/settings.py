@@ -27,7 +27,11 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure--h)%86%!jheg&f
 # ============================================
 # ALLOWED HOSTS
 # ============================================
-ALLOWED_HOSTS = ['168.144.184.87']
+ALLOWED_HOSTS = [
+    '168.144.184.87',
+    'littlecraftone.com',
+    'www.littlecraftone.com',
+]
 
 # ============================================
 # INSTALLED APPS
@@ -118,6 +122,8 @@ CSRF_TRUSTED_ORIGINS = [
     'http://168.144.184.87',
     'http://localhost:8000',
     'http://127.0.0.1:8000',
+    'https://littlecraftone.com',
+    'https://www.littlecraftone.com',
 ]
 
 # Session settings - FOR PRODUCTION WITHOUT HTTPS
