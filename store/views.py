@@ -778,36 +778,16 @@ def add_review(request):
 # ------------------- HELPER FUNCTIONS -------------------
 
 def get_or_create_cart(request):
-    """Helper function to get or create cart based on user/session"""
-    try:
-        if request.user.is_authenticated:
-            # Logged in user - get or create cart by user
-            cart, created = Cart.objects.get_or_create(
-                user=request.user,
-                defaults={'session_key': None}
-            )
-        else:
-            # Guest user - use session key
-            if not request.session.session_key:
-                request.session.create()
-                print(f"Created new session: {request.session.session_key}")
-            
-            cart, created = Cart.objects.get_or_create(
-                session_key=request.session.session_key,
-                defaults={'user': None}
-            )
-            print(f"Guest cart: {cart.id}, Created: {created}")
-        
+    """Get or create cart based on user/session. Creates ONLY when needed."""
+    if request.user.is_authenticated:
+        cart, _ = Cart.objects.get_or_create(user=request.user)
         return cart
-    except Exception as e:
-        print(f"Error in get_or_create_cart: {e}")
-        # Return a new cart object as fallback
-        if request.user.is_authenticated:
-            return Cart.objects.create(user=request.user)
-        else:
-            if not request.session.session_key:
-                request.session.create()
-            return Cart.objects.create(session_key=request.session.session_key)
+
+    if not request.session.session_key:
+        request.session.save()
+
+    cart, _ = Cart.objects.get_or_create(session_key=request.session.session_key)
+    return cart
 
 def get_cart_item_count(cart):
     """Get number of items in cart"""
@@ -908,8 +888,8 @@ def add_to_cart(request):
             cart, created = Cart.objects.get_or_create(user=request.user)
         else:
             if not request.session.session_key:
-                request.session.create()
-            cart, created = Cart.objects.get_or_create(session_key=request.session.session_key)
+                request.session.save()
+            cart, _ = Cart.objects.get_or_create(session_key=request.session.session_key)
         
         # Check limits and duplicates
         if CartItem.objects.filter(cart=cart).count() >= 10:
@@ -965,44 +945,53 @@ def add_to_cart(request):
 
 @require_POST
 def remove_from_cart(request):
-    """Remove item from cart"""
+    """Remove item from cart — never creates a cart"""
     try:
         data = json.loads(request.body)
         encrypted_id = data.get('bouquet_id')
-        
+
         if not encrypted_id:
             return JsonResponse({'success': False, 'message': 'Invalid item'})
-        
-        # Get cart
-        cart = get_or_create_cart(request)
-        
-        # Find and delete the cart item
-        # We need to find by encrypted_id or by bouquet
+
+        # Read-only lookup — do not create a cart just to remove from it
+        if request.user.is_authenticated:
+            cart = Cart.objects.filter(user=request.user).first()
+        else:
+            sk = request.session.session_key
+            cart = Cart.objects.filter(session_key=sk).first() if sk else None
+
+        if not cart:
+            return JsonResponse({'success': False, 'message': 'Cart not found'})
+
+        # Try decryption first, fall back to raw encrypted_id
         try:
             bouquet_id = dec(encrypted_id)
             deleted, _ = CartItem.objects.filter(cart=cart, bouquet_id=bouquet_id).delete()
-        except:
-            # If decryption fails, try matching encrypted_id directly
+        except Exception:
             deleted, _ = CartItem.objects.filter(cart=cart, encrypted_id=encrypted_id).delete()
-        
+
         if deleted:
             return JsonResponse({
                 'success': True,
                 'message': 'Item removed from cart',
                 'cart_count': get_cart_item_count(cart),
                 'cart_total': float(get_cart_total(cart)),
-                'remaining_slots': get_remaining_slots(cart)
+                'remaining_slots': get_remaining_slots(cart),
             })
         else:
             return JsonResponse({'success': False, 'message': 'Item not found in cart'})
-            
+
     except Exception as e:
         return JsonResponse({'success': False, 'message': str(e)})
-
+    
 def get_cart_count(request):
-    """AJAX endpoint to get cart count"""
-    cart = get_or_create_cart(request)
-    count = get_cart_item_count(cart)
+    """AJAX endpoint to get cart count — never creates a cart"""
+    if request.user.is_authenticated:
+        cart = Cart.objects.filter(user=request.user).first()
+    else:
+        sk = request.session.session_key
+        cart = Cart.objects.filter(session_key=sk).first() if sk else None
+    count = get_cart_item_count(cart) if cart else 0
     return JsonResponse({'count': count})
 
 @no_direct_access
@@ -1179,10 +1168,33 @@ def buy_now_checkout(request):
 @no_direct_access    
 def cart_view(request):
     try:
-        """Display cart page"""
-        cart = get_or_create_cart(request)
-        
-        # Get cart items with details
+        if request.user.is_authenticated:
+            cart = Cart.objects.filter(user=request.user).first()
+        else:
+            sk = request.session.session_key
+            cart = Cart.objects.filter(session_key=sk).first() if sk else None
+
+        if not cart:
+            # render empty cart page without creating anything
+            context = {
+                'cart_items': [],
+                'item_count': 0,
+                'subtotal': 0,
+                'shipping': 0,
+                'tax': 0,
+                'total': 0,
+                'cart_limit': 10,
+                'remaining_slots': 10,
+                'cart_id': None,
+                'free_shipping_threshold': 2000,
+                'free_shipping_qualified': False,
+                'remaining_for_free_shipping': 2000,
+                'needs_shipping': False,
+                'is_authenticated': request.user.is_authenticated,
+                'MEDIA_URL': settings.MEDIA_URL,
+            }
+            return render(request, 'store/cart.html', context)
+
         cart_items = get_cart_items_details(cart)
         subtotal = sum(item['price'] for item in cart_items)
         
@@ -1309,10 +1321,12 @@ def update_cart_item_price(request, item_id):
     return JsonResponse({'success': False, 'message': 'Unauthorized'})
 
 def cart_modal(request):
-    """Return cart modal HTML for AJAX"""
     try:
-        # Get or create cart for both logged in and guest users
-        cart = get_or_create_cart(request)
+        if request.user.is_authenticated:
+            cart = Cart.objects.filter(user=request.user).first()
+        else:
+            sk = request.session.session_key
+            cart = Cart.objects.filter(session_key=sk).first() if sk else None
         
         # Get items (limit to 3 for modal)
         items = CartItem.objects.filter(cart=cart).select_related('bouquet').prefetch_related('bouquet__images')[:3]
@@ -1350,7 +1364,7 @@ def cart_modal(request):
                 '''
             
             # Get total
-            total = get_cart_total(cart)
+            total = get_cart_total(cart) if cart else 0
             html += f'''
             <div class="mt-3 p-3" style="background: #f0e6ea; border-radius: 8px;">
                 <div class="d-flex justify-content-between">

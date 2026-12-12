@@ -237,88 +237,6 @@ def login_view(request):
         messages.error(request, 'Something went wrong. Please try again later.')
         return render(request, 'account/login.html')
 
-def merge_carts_on_login(request):
-    """
-    Called after login to merge guest cart with user cart
-    This should be called from your login view after successful authentication
-    """
-    if not request.user.is_authenticated:
-        return {'merged': 0, 'skipped': 0, 'total': 0}
-    
-    # Check if there's a guest cart
-    if not request.session.session_key:
-        return {'merged': 0, 'skipped': 0, 'total': 0}
-    
-    try:
-        from .models import Cart, CartItem
-        from masters.models import Bouquet
-        from rose_and_roots.encryption import enc
-        
-        guest_cart = Cart.objects.filter(session_key=request.session.session_key).first()
-        if not guest_cart:
-            return {'merged': 0, 'skipped': 0, 'total': 0}
-        
-        # Check if guest cart has items
-        guest_item_count = CartItem.objects.filter(cart=guest_cart).count()
-        if guest_item_count == 0:
-            # Delete empty guest cart
-            guest_cart.delete()
-            return {'merged': 0, 'skipped': 0, 'total': 0}
-        
-        # Get or create user cart
-        user_cart, created = Cart.objects.get_or_create(
-            user=request.user,
-            defaults={'session_key': None}
-        )
-        
-        # Get current user cart item count
-        user_item_count = CartItem.objects.filter(cart=user_cart).count()
-        
-        # Get all guest items
-        guest_items = CartItem.objects.filter(cart=guest_cart).select_related('bouquet')
-        
-        merged_count = 0
-        skipped_count = 0
-        
-        from django.db import transaction
-        
-        with transaction.atomic():
-            for guest_item in guest_items:
-                # Check if user cart already has this bouquet
-                if not CartItem.objects.filter(cart=user_cart, bouquet=guest_item.bouquet).exists():
-                    # Check if adding would exceed limit
-                    if user_item_count + merged_count >= 10:
-                        skipped_count += 1
-                        continue
-                    
-                    # Create new item in user cart
-                    CartItem.objects.create(
-                        cart=user_cart,
-                        bouquet=guest_item.bouquet,
-                        encrypted_id=guest_item.encrypted_id or enc(str(guest_item.bouquet.id)),
-                        price_at_add=guest_item.price_at_add
-                    )
-                    merged_count += 1
-            
-            # Delete guest cart and its items
-            guest_cart.delete()
-        
-        # Get final count
-        final_count = CartItem.objects.filter(cart=user_cart).count()
-        
-        return {
-            'merged': merged_count,
-            'skipped': skipped_count,
-            'total': final_count
-        }
-        
-    except ImportError as e:
-        print(f"Cart models not available: {e}")
-        return {'merged': 0, 'skipped': 0, 'total': 0}
-    except Exception as e:
-        print(f"Error in cart merge: {e}")
-        return {'merged': 0, 'skipped': 0, 'total': 0}
-    
 def register_view(request):
     try:
         if request.user.is_authenticated:
@@ -458,9 +376,20 @@ def register_view(request):
                 
                 # Log the user in
                 try:
+                    old_session_key = request.session.session_key
                     login(request, user)
+
+                    # Merge guest cart (if any) into user cart
+                    if old_session_key:
+                        try:
+                            from store.views import merge_carts_on_login
+                            merge_carts_on_login(request, old_session_key)
+                        except Exception as merge_err:
+                            logger.warning(f"Cart merge on register failed: {merge_err}")
+
                     messages.success(request, 'Registration successful! Welcome to LittleCraftOne.')
                     return redirect('dashboard')
+                
                 except Exception as login_error:
                     logger.error(f"Auto-login error: {login_error}")
                     messages.success(request, 'Registration successful! Please login to continue.')
