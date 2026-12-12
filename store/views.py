@@ -857,13 +857,16 @@ def get_cart_items_details(cart):
 
 # ------------------- CART OPERATIONS -------------------
 
-from django.views.decorators.http import require_http_methods
 import json
+from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import csrf_protect
 
-@require_http_methods(["GET", "POST"])
+@require_POST
+@csrf_protect
 def add_to_cart(request):
     """Add item to cart - handles JSON and form data"""
     try:
+        logger.info(f"add_to_cart: method={request.method}, ct={request.content_type}, body={request.body[:200]}")
         encrypted_id = None
         
         # Try to get data from JSON first
@@ -874,12 +877,9 @@ def add_to_cart(request):
             except json.JSONDecodeError:
                 pass
         
-        # If not JSON, try form data (GET or POST)
+        # If not JSON, read from POST form data only
         if not encrypted_id:
-            if request.method == 'POST':
-                encrypted_id = request.POST.get('bouquet_id')
-            else:
-                encrypted_id = request.GET.get('bouquet_id')
+            encrypted_id = request.POST.get('bouquet_id')
         
         if not encrypted_id:
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
