@@ -490,7 +490,7 @@
                                 </a> {% endcomment %}
                                 
                                 <!-- Returns & Refunds - Link to returns page (when created) -->
-                                <a href="{% url 'profile' %}?tab=returns" class="account-menu-item">
+                                <!-- <a href="{% url 'profile' %}?tab=returns" class="account-menu-item">
                                     <div class="account-menu-icon">
                                         <i class="bi bi-arrow-return-left"></i>
                                     </div>
@@ -501,7 +501,7 @@
                                     <div class="account-menu-arrow">
                                         <i class="bi bi-chevron-right"></i>
                                     </div>
-                                </a>
+                                </a> -->
                                 
                                 <!-- Settings - Link to account settings tab -->
                                 <a href="{% url 'profile' %}?tab=account-settings" class="account-menu-item">
@@ -1903,12 +1903,6 @@
 
         // DEBUG: Check if elements exist
         $(document).ready(function() {
-            console.log('=== DEBUG START ===');
-            console.log('jQuery version:', $.fn.jquery);
-            console.log('Cart modal element:', $('#cartModal').length);
-            console.log('Cart modal body:', $('#cartModalBody').length);
-            console.log('Cart badges found:', $('.cart-badge').length);
-            console.log('=== DEBUG END ===');
             
             // Try a different approach - direct click handler
             $('.nav-icon-item[data-bs-target="#cartModal"]').on('click', function(e) {

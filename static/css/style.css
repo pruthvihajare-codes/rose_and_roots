@@ -3365,3 +3365,26 @@
         padding-left: 24px;
     }
 }
+
+.owner-message {
+    margin-top: 25px;
+    color: #fff;
+}
+
+.welcome-text {
+    font-size: 16px;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.owner-details h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.owner-details span {
+    font-size: 13px;
+    opacity: 0.85;
+}
