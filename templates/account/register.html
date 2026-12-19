@@ -156,7 +156,10 @@
                                             </div>
                                             <div class="otp-timer" id="otpTimer">OTP expires in: <span id="timerDisplay">10:00</span></div>
                                             <div class="otp-actions">
-                                                <button type="button" class="btn btn-link" id="resendOtpBtn">Resend OTP</button>
+                                                <button type="button" class="btn btn-link d-none" id="resendOtpBtn">
+                                                    Resend OTP
+                                                </button>
+                                                <small id="resendOtpCountdown" class="text-muted d-none"></small>
                                             </div>
                                             <div class="invalid-feedback" id="otpError">
                                                 Please enter a valid OTP.
@@ -279,6 +282,7 @@
             let timeLeft = 600; // 10 minutes in seconds
             let isOtpVerified = false;
             let emailForOtp = '';
+            let resendOtpInterval = null;
             
             // ========== PASSWORD REQUIREMENTS CHECK ==========
             function checkPasswordRequirements() {
@@ -388,6 +392,9 @@
                             
                             // Start timer
                             startOtpTimer(600);
+
+                            // Start 60-second resend cooldown
+                            startResendCooldown(60);
                             
                             // Enable OTP input
                             $('#otpInput').prop('disabled', false).focus();
@@ -467,6 +474,14 @@
                             $('#otpInput').prop('disabled', true);
                             $('#verifyOtpBtn').prop('disabled', true);
                             $('#verifyOtpText').text('Verified ✓');
+
+                            $('#resendOtpBtn').addClass('d-none');
+                            $('#resendOtpCountdown').addClass('d-none');
+
+                            if (resendOtpInterval) {
+                                clearInterval(resendOtpInterval);
+                                resendOtpInterval = null;
+                            }
                             
                             // Show success icon on OTP input
                             $('#otpInput').addClass('is-valid');
@@ -508,6 +523,41 @@
                     }
                 });
             });
+
+            function startResendCooldown(duration = 60) {
+                let remaining = duration;
+
+                // Hide button immediately
+                $('#resendOtpBtn').addClass('d-none').prop('disabled', true);
+
+                // Show countdown
+                $('#resendOtpCountdown').removeClass('d-none');
+
+                if (resendOtpInterval) {
+                    clearInterval(resendOtpInterval);
+                }
+
+                $('#resendOtpCountdown').text(`Resend OTP available in ${remaining}s`);
+
+                resendOtpInterval = setInterval(function() {
+                    remaining--;
+
+                    if (remaining <= 0) {
+                        clearInterval(resendOtpInterval);
+                        resendOtpInterval = null;
+
+                        $('#resendOtpCountdown').addClass('d-none');
+                        $('#resendOtpBtn')
+                            .removeClass('d-none')
+                            .prop('disabled', false);
+
+                        return;
+                    }
+
+                    $('#resendOtpCountdown').text(`Resend OTP available in ${remaining}s`);
+
+                }, 1000);
+            }
             
             // ========== RESEND OTP ==========
             $('#resendOtpBtn').on('click', function() {
@@ -536,6 +586,9 @@
                             // Reset timer
                             stopOtpTimer();
                             startOtpTimer(600);
+
+                            // Start cooldown again after successful resend
+                            startResendCooldown(60);
                             
                             // Reset verify button
                             $('#verifyOtpBtn').prop('disabled', false);
@@ -586,7 +639,6 @@
                         $('#otpTimer').html('<div class="text-danger">OTP expired. Please request a new one.</div>');
                         $('#otpInput').prop('disabled', true);
                         $('#verifyOtpBtn').prop('disabled', true);
-                        $('#resendOtpBtn').removeClass('d-none');
                     }
                 }, 1000);
             }
