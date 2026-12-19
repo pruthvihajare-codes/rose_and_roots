@@ -540,6 +540,14 @@ def dashboard(request):
         # ===== ADMIN WHATSAPP =====
         admin_user = CustomUser.objects.filter(role_id=1, is_active=True).first()
         admin_whatsapp = admin_user.phone if admin_user else '918805433102'
+
+        whatsapp_message = (
+            "Hello! \n\n"
+            "I came across LittleCraftOne and would love to explore your handmade creations. "
+            "I would like to know more about available designs, pricing, and ordering.\n\n"
+            "Looking forward to hearing from you!\n"
+            "Thank you! "
+        )
         
         context = {
             "page_title": "Dashboard",
@@ -568,6 +576,7 @@ def dashboard(request):
             # Contact
             "admin_whatsapp": admin_whatsapp,
             "MEDIA_URL": settings.MEDIA_URL,
+            "whatsapp_message": whatsapp_message,
         }
 
         return render(request, "masters/dashboard.html", context)

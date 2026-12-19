@@ -198,8 +198,11 @@
                             <p>Quick and easy ordering through WhatsApp</p>
                         </div>
                     </div>
-                    <a href="https://wa.me/{{ admin_whatsapp }}" target="_blank" class="btn-whatsapp">
-                        Chat Now →
+                    <a href="https://wa.me/{{ admin_whatsapp }}?text={{ whatsapp_message|urlencode }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-whatsapp">
+                            Chat Now →
                     </a>
                 </div>
             </div>
