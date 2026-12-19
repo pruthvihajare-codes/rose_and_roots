@@ -34,7 +34,7 @@ class Bouquet(models.Model):
     discount_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     discount_percent = models.IntegerField(null=True, blank=True)
 
-    instruction_text = models.CharField(max_length=500, null=True, blank=True)
+    instruction_text = models.CharField(max_length=1000, null=True, blank=True)
     delivery_info = models.CharField(max_length=1555, null=True, blank=True)
 
     same_day_available = models.IntegerField(default=0)
