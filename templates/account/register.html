@@ -994,6 +994,24 @@
         }
     </style>
 
+    <style>
+        /* ============================================ */
+        /* MOBILE: Remove auth-form-container padding   */
+        /* (scoped to mobile only — desktop untouched)  */
+        /* ============================================ */
+        @media (max-width: 575.98px) {
+            .auth-form-container {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+            }
+        }
+    </style>
+
     <!-- Django Messages -->
     {% if messages %}
         <script>
