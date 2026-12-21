@@ -1178,21 +1178,21 @@
                         </a>
                     `;
                     
-                    if (bouquetData.buy_now == 0) {
-                        actionsHtml += `
-                            <a href="https://wa.me/${ADMIN_WHATSAPP}?text=I want to inquire about ${encodeURIComponent(bouquetData.name)}" 
-                                target="_blank" 
-                                class="btn-whatsapp-card btn">
-                                <i class="bi bi-whatsapp"></i> Inquiry
-                            </a>
-                        `;
-                    } else {
-                        actionsHtml += `
-                            <button class="btn btn-outline-primary" onclick="addToCart('${bouquetData.id}')">
-                                <i class="bi bi-cart-plus"></i> Add to Cart
-                            </button>
-                        `;
-                    }
+                    // if (bouquetData.buy_now == 0) {
+                    //     actionsHtml += `
+                    //         <a href="https://wa.me/${ADMIN_WHATSAPP}?text=I want to inquire about ${encodeURIComponent(bouquetData.name)}" 
+                    //             target="_blank" 
+                    //             class="btn-whatsapp-card btn">
+                    //             <i class="bi bi-whatsapp"></i> Inquiry
+                    //         </a>
+                    //     `;
+                    // } else {
+                    //     actionsHtml += `
+                    //         <button class="btn btn-outline-primary" onclick="addToCart('${bouquetData.id}')">
+                    //             <i class="bi bi-cart-plus"></i> Add to Cart
+                    //         </button>
+                    //     `;
+                    // }
                     
                     $('#quickViewModalActions').html(actionsHtml);
                     

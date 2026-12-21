@@ -610,10 +610,6 @@
             background-color: #fefafc;
         }
 
-        .account-menu-list {
-            margin-bottom: 20px;
-        }
-
         .account-menu-item {
             display: flex;
             align-items: center;

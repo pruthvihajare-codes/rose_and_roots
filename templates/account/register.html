@@ -781,7 +781,7 @@
 
     <style>
         /* ============================================ */
-        /* Registration Page Custom Styles */
+        /* Registration Page Custom Styles (Desktop)    */
         /* ============================================ */
 
         .otp-section {
@@ -886,27 +886,110 @@
             gap: 8px;
         }
 
-        /* Disabled state for OTP button */
         #sendOtpBtn:disabled {
             opacity: 0.7;
             cursor: not-allowed;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
+        /* ============================================ */
+        /* MOBILE VIEW FIXES (< 576px)                  */
+        /* ============================================ */
+        @media (max-width: 575.98px) {
+
+            /* ---- 1. Email Field: Hide icon, full width ---- */
+            .form-group .input-group:has(#registerEmail) {
+                display: flex;
+                flex-wrap: wrap;
+                border: none !important;
+                box-shadow: none !important;
+            }
+
+            .form-group .input-group:has(#registerEmail) > .input-group-text {
+                display: none !important;
+            }
+
+            .form-group .input-group:has(#registerEmail) > #registerEmail {
+                flex: 1 1 100%;
+                min-width: 0;
+                height: 46px;
+                border: 1px solid #ced4da !important;
+                border-radius: 6px !important;
+                font-size: 16px; /* prevents iOS zoom on focus */
+                padding: 0 12px;
+            }
+
+            .form-group .input-group:has(#registerEmail) > #sendOtpBtn {
+                flex: 1 1 100%;
+                margin-top: 8px;
+                min-height: 46px;
+                border-radius: 6px !important;
+                font-weight: 600;
+            }
+
+            /* ---- 2. OTP Section: Hide icon, full width ---- */
+            .otp-section {
+                padding: 14px 12px;
+            }
+
             .otp-section .input-group {
-                flex-direction: column;
+                display: flex;
+                flex-wrap: wrap;
+                border: none !important;
+                box-shadow: none !important;
             }
-            
-            .otp-section .input-group .btn {
-                border-radius: 4px !important;
-                margin-top: 5px;
-                width: 100%;
+
+            .otp-section .input-group > .input-group-text {
+                display: none !important;
             }
-            
-            .otp-section .input-group input {
-                border-radius: 4px !important;
-                margin-bottom: 5px;
+
+            .otp-section .input-group > #otpInput {
+                flex: 1 1 100%;
+                min-width: 0;
+                height: 46px;
+                border: 1px solid #ced4da !important;
+                border-radius: 6px !important;
+                font-size: 16px; /* prevents iOS zoom */
+                letter-spacing: 3px;
+                text-align: center;
+                padding: 0 10px;
+            }
+
+            .otp-section .input-group > #otpInput::placeholder {
+                letter-spacing: 1px;
+                font-size: 14px;
+                color: #9aa0a6;
+            }
+
+            .otp-section .input-group > #verifyOtpBtn {
+                flex: 1 1 100%;
+                margin-top: 8px;
+                min-height: 46px;
+                border-radius: 6px !important;
+                font-weight: 600;
+            }
+
+            /* ---- 3. Timer + Resend centered ---- */
+            .otp-timer {
+                font-size: 13px;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .otp-actions {
+                text-align: center;
+                margin-top: 4px;
+            }
+
+            .otp-actions .btn-link {
+                font-size: 14px;
+            }
+
+            /* ---- 4. Prevent iOS auto-zoom on all form inputs ---- */
+            #firstName,
+            #lastName,
+            #registerPassword,
+            #confirmPassword {
+                font-size: 16px;
             }
         }
     </style>
