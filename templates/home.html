@@ -1952,6 +1952,12 @@
             }
         }
         
+                @media (max-width: 991px) {
+            .hero-image-wrapper {
+                display: none !important;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero-section {
                 padding: 30px 0 50px;
@@ -1972,7 +1978,7 @@
             }
             
             .hero-image-wrapper {
-                margin-top: 40px;
+                display: none !important;
             }
             
             .category-grid {
@@ -2060,63 +2066,6 @@
         <div class="sparkle sparkle-8"></div>
         
         <!-- ===== HERO SECTION ===== -->
-        <!-- <section class="hero-section">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <div class="hero-content fade-in-left">
-                            <span class="hero-badge">
-                                <i class="bi bi-flower2"></i> Crafting Your Curiosity
-                            </span>
-                            <h1 class="hero-title">
-                                Handcrafted <span>Treasures</span><br>
-                                for Every Special Moment
-                            </h1>
-                            <p class="hero-description">
-                                From fresh bouquets to personalized resin art, we create beautiful 
-                                handcrafted pieces that tell your unique story with love and care.
-                            </p>
-                            <div class="hero-buttons">
-                                <a href="{% url 'shop' %}" class="btn-primary-custom">
-                                    <i class="bi bi-bag"></i> Shop Now
-                                </a>
-                                <a href="https://wa.me/{{ admin_whatsapp|default:'918805433102' }}" target="_blank" class="btn-outline-custom">
-                                    <i class="bi bi-whatsapp"></i> Custom Order
-                                </a>
-                            </div>
-                            <div class="hero-stats">
-                                <div class="stat-item-hero">
-                                    <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
-                                    <div class="stat-label">Products</div>
-                                </div>
-                                <div class="stat-item-hero">
-                                    <div class="stat-number"><span class="counter" data-target="1000">0</span>+</div>
-                                    <div class="stat-label">Happy Customers</div>
-                                </div>
-                                <div class="stat-item-hero">
-                                    <div class="stat-number"><span class="counter" data-target="4.9">0</span></div>
-                                    <div class="stat-label">Rating</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="hero-image-wrapper text-center fade-in-right">
-                            <img src="{% static 'images/pexels-photo-931168.jpeg' %}" alt="Handcrafted Bouquet" class="hero-image img-fluid" 
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="hero-image-fallback" style="display: none; width: 100%; max-width: 500px; aspect-ratio: 1/1; background: linear-gradient(135deg, #f9e6ef 0%, #8c0d4f 100%); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; align-items: center; justify-content: center; color: white; border: 5px solid white; box-shadow: 0 30px 60px rgba(140, 13, 79, 0.15); margin: 0 auto;">
-                                <div style="text-align: center;">
-                                    <i class="bi bi-flower2" style="font-size: 5rem;"></i>
-                                    <p style="margin-top: 10px; font-family: 'Quicksand', sans-serif; font-weight: 600;">LittleCraftOne</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section> -->
-        
-        <!-- ===== HERO SECTION ===== -->
         <section class="hero-section">
             <div class="container">
                 <div class="row align-items-center">
@@ -2143,12 +2092,12 @@
                             </div>
                             <div class="hero-stats">
                                 <div class="stat-item-hero">
-                                    <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
+                                    <div class="stat-number"><span class="counter" data-target="65">0</span>+</div>
                                     <div class="stat-label">Products</div>
                                 </div>
                                 <div class="stat-item-hero">
                                     <div class="stat-number"><span class="counter" data-target="500">0</span>+</div>
-                                    <div class="stat-label">Craft Lovers</div>
+                                    <div class="stat-label">Happy Customers</div>
                                 </div>
                                 <div class="stat-item-hero">
                                     <div class="stat-number"><span class="counter" data-target="4.9">0</span></div>
@@ -2158,88 +2107,14 @@
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <!-- ===== HERO PRODUCT CAROUSEL (Dynamic from Categories) ===== -->
-                        <div class="hero-carousel-wrapper fade-in-right">
-                            <div class="hero-carousel-header">
-                                <span class="hero-carousel-title">
-                                    <i class="bi bi-stars"></i> Our Creations
-                                </span>
-                                <div class="hero-carousel-nav">
-                                    <button class="hero-carousel-btn" id="heroCarouselPrev" aria-label="Previous">
-                                        <i class="bi bi-chevron-left"></i>
-                                    </button>
-                                    <button class="hero-carousel-btn" id="heroCarouselNext" aria-label="Next">
-                                        <i class="bi bi-chevron-right"></i>
-                                    </button>
+                        <div class="hero-image-wrapper text-center fade-in-right">
+                            <img src="{% static 'images/pexels-photo-931168.jpeg' %}" alt="Handcrafted Bouquet" class="hero-image img-fluid" 
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hero-image-fallback" style="display: none; width: 100%; max-width: 500px; aspect-ratio: 1/1; background: linear-gradient(135deg, #f9e6ef 0%, #8c0d4f 100%); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; align-items: center; justify-content: center; color: white; border: 5px solid white; box-shadow: 0 30px 60px rgba(140, 13, 79, 0.15); margin: 0 auto;">
+                                <div style="text-align: center;">
+                                    <i class="bi bi-flower2" style="font-size: 5rem;"></i>
+                                    <p style="margin-top: 10px; font-family: 'Quicksand', sans-serif; font-weight: 600;">LittleCraftOne</p>
                                 </div>
-                            </div>
-
-                            <div class="swiper hero-product-swiper">
-                                <div class="swiper-wrapper">
-                                    {% for category in categories %}
-                                    <div class="swiper-slide">
-                                        <a href="{% url 'shop' %}?category={{ category.encrypted_id }}" class="hero-product-card">
-                                            <div class="hero-product-icon">
-                                                {% if 'Resin' in category.parameter_value %}
-                                                    <i class="bi bi-image-fill"></i>
-                                                {% elif 'Badge' in category.parameter_value %}
-                                                    <i class="bi bi-award-fill"></i>
-                                                {% elif 'Keychain' in category.parameter_value or 'Key Chain' in category.parameter_value %}
-                                                    <i class="bi bi-key-fill"></i>
-                                                {% elif 'Photo' in category.parameter_value or 'Frame' in category.parameter_value %}
-                                                    <i class="bi bi-card-image"></i>
-                                                {% elif 'Wooden' in category.parameter_value or 'String' in category.parameter_value %}
-                                                    <i class="bi bi-tree-fill"></i>
-                                                {% elif 'Bouquet' in category.parameter_value or 'Flower' in category.parameter_value %}
-                                                    <i class="bi bi-flower1"></i>
-                                                {% elif 'Greeting' in category.parameter_value or 'Card' in category.parameter_value %}
-                                                    <i class="bi bi-envelope-heart-fill"></i>
-                                                {% elif 'Gift' in category.parameter_value %}
-                                                    <i class="bi bi-gift-fill"></i>
-                                                {% elif 'Jewel' in category.parameter_value or 'Accessor' in category.parameter_value %}
-                                                    <i class="bi bi-gem"></i>
-                                                {% elif 'Art' in category.parameter_value or 'Paint' in category.parameter_value %}
-                                                    <i class="bi bi-palette-fill"></i>
-                                                {% elif 'Candle' in category.parameter_value %}
-                                                    <i class="bi bi-fire"></i>
-                                                {% elif 'Mug' in category.parameter_value or 'Cup' in category.parameter_value %}
-                                                    <i class="bi bi-cup-hot-fill"></i>
-                                                {% else %}
-                                                    <i class="bi bi-gift-fill"></i>
-                                                {% endif %}
-                                            </div>
-                                            <h4 class="hero-product-name">{{ category.parameter_value }}</h4>
-                                            <p class="hero-product-desc">
-                                                {% if category.bouquet_count > 0 %}
-                                                    {{ category.bouquet_count }} Product{{ category.bouquet_count|pluralize }}
-                                                {% else %}
-                                                    Coming Soon
-                                                {% endif %}
-                                            </p>
-                                            <span class="hero-product-link">
-                                                Explore <i class="bi bi-arrow-right"></i>
-                                            </span>
-                                        </a>
-                                    </div>
-                                    {% empty %}
-                                    <!-- Fallback if no categories exist -->
-                                    <div class="swiper-slide">
-                                        <a href="{% url 'shop' %}" class="hero-product-card">
-                                            <div class="hero-product-icon">
-                                                <i class="bi bi-gift-fill"></i>
-                                            </div>
-                                            <h4 class="hero-product-name">Browse All</h4>
-                                            <p class="hero-product-desc">Explore our collection</p>
-                                            <span class="hero-product-link">
-                                                Shop Now <i class="bi bi-arrow-right"></i>
-                                            </span>
-                                        </a>
-                                    </div>
-                                    {% endfor %}
-                                </div>
-
-                                <!-- Pagination Dots -->
-                                <div class="swiper-pagination hero-swiper-pagination"></div>
                             </div>
                         </div>
                     </div>
